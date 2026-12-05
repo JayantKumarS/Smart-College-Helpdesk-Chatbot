@@ -1,6 +1,6 @@
 # Smart College Helpdesk Chatbot
 
-> **Note to AI coding assistant:** Read this entire file before writing or changing any code. Follow the rules in "Rules for the AI" at all times.
+> **Note to AI coding assistant:** Read this entire file before writing or changing any code. Follow the rules in "Rules for the AI" at all times. Before modifying anything, inspect the existing repository, read PROJECT.md completely, and follow its requirements. Never introduce additional technologies or features without approval.
 
 ## 1. What this project is
 
