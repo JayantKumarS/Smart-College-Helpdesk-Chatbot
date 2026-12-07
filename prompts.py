@@ -5,9 +5,9 @@ EDIT the college details below before running.
 """
 
 # ---- Edit these with your real college details ----
-COLLEGE_NAME = "Your College Name"
-CONTACT_EMAIL = "office@yourcollege.edu"
-CONTACT_PHONE = "+91-XXXXXXXXXX"
+COLLEGE_NAME = "LNCT Group of Colleges"
+CONTACT_EMAIL = "info@lnct.ac.in,"
+CONTACT_PHONE = "0755-6185326"
 
 # Questions shown in the sidebar as clickable examples
 SAMPLE_QUESTIONS = [
