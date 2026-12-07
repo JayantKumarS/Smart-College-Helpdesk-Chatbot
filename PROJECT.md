@@ -22,7 +22,7 @@ This is a basic FAQ bot. It is NOT a trained model, and it does NOT use a vector
 - Chat interface in the browser (user types a question, bot replies).
 - Chat history shown during the session.
 - Bot answers only from the files in the `data/` folder.
-- Fallback reply when the answer is not in the data: *"I don't have that information. Please contact the college office at [EMAIL] or [PHONE]."*
+- Fallback reply when the answer is not in the data: *"I don't have that information. Please contact the college office at info@lnct.ac.in or 0755-6185300."*
 - A sidebar with the college name and a few sample questions.
 
 ### Only after the soft copy is sent (optional, in this order)
