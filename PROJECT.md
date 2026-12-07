@@ -1,6 +1,6 @@
 # Smart College Helpdesk Chatbot
 
-> **Note to AI coding assistant:** Read this entire file before writing or changing any code. Follow the rules in "Rules for the AI" at all times. Before modifying anything, inspect the existing repository, read PROJECT.md completely, and follow its requirements. Never introduce additional technologies or features without approval.
+> **Note to AI coding assistant:** Read this entire file before writing or changing any code. Follow the rules in "Rules for the AI" at all times.
 
 ## 1. What this project is
 
@@ -8,26 +8,28 @@ A simple web chatbot that answers frequently asked questions (FAQs) about our co
 
 This is a basic FAQ bot. It is NOT a trained model, and it does NOT use a vector database.
 
-## 2. Who the team is
+## 2. Team and deadline
 
 - 4 students, all complete beginners in programming.
 - All code is written with AI assistance, so the code must be **simple, well commented, and easy to explain** in a viva.
-- Timeline: **2 weeks**.
+- **Soft copy to guide:** within 2-3 days (starting Monday 7 Dec 2026).
+- **Final presentation: Monday 14 Dec 2026.**
+- Because time is very short, scope is deliberately minimal. Do not add anything not listed below.
 
 ## 3. Features
 
-### Must have (MVP)
+### Must have (MVP) - this is the whole project
 - Chat interface in the browser (user types a question, bot replies).
 - Chat history shown during the session.
 - Bot answers only from the files in the `data/` folder.
 - Fallback reply when the answer is not in the data: *"I don't have that information. Please contact the college office at [EMAIL] or [PHONE]."*
-- A sidebar with sample questions and the college name.
+- A sidebar with the college name and a few sample questions.
 
-### Nice to have (only if time remains, in this order)
-1. 👍 / 👎 feedback buttons.
-2. Hindi / Hinglish question support.
-3. "Clear chat" button.
-4. Deployment on Streamlit Community Cloud.
+### Only after the soft copy is sent (optional, in this order)
+1. "Clear chat" button.
+2. Deployment on Streamlit Community Cloud (public link).
+3. Feedback buttons (thumbs up/down).
+4. Hindi / Hinglish support.
 
 ### Out of scope (do NOT build)
 Login system, database, vector search/embeddings, admin panel, WhatsApp/Telegram integration, voice, payments.
@@ -39,11 +41,12 @@ Login system, database, vector search/embeddings, admin panel, WhatsApp/Telegram
 | Language | Python 3.10+ |
 | Web UI | Streamlit (use `st.chat_message` and `st.chat_input`) |
 | AI model | Google Gemini API (free tier), via the `google-genai` Python package |
-| Config / secrets | `python-dotenv` and a `.env` file (local), Streamlit secrets (deployed) |
+| Config / secrets | `python-dotenv` and a `.env` file (local), Streamlit secrets (if deployed) |
 | Knowledge base | Plain `.txt` / `.md` files in `data/` |
 | Version control | Git and GitHub |
 | Editor | VS Code |
-| Hosting | Streamlit Community Cloud (free) |
+| AI coding tool | One tool for the whole team (GitHub Copilot in VS Code or Cursor) |
+| Hosting (optional) | Streamlit Community Cloud (free) |
 
 ## 5. How it works
 
@@ -57,24 +60,22 @@ Because the college FAQ data is small, all of it fits in one prompt. No retrieva
 
 ## 6. Folder structure
 
+Keep it small. If the AI wants to put everything in `app.py`, that is fine.
+
 ```
 college-helpdesk-bot/
-├── app.py               # Streamlit app: UI + chat logic
-├── prompts.py           # System prompt text (rules for the bot)
-├── data_loader.py       # Reads all files from data/
+├── app.py                 # Streamlit app: UI + chat logic + data loading
+├── prompts.py             # System prompt text (rules for the bot)
 ├── data/
 │   ├── admissions.md
 │   ├── fees.md
 │   ├── courses.md
 │   ├── hostel.md
-│   ├── exams.md
-│   ├── scholarships.md
-│   ├── placements.md
 │   └── contacts.md
 ├── tests/
-│   └── test_questions.md  # 30-50 test questions with expected answers
-├── .env                 # API key (NEVER commit this)
-├── .gitignore           # Must include .env
+│   └── test_questions.md  # 20-30 test questions with expected answers
+├── .env                   # API key (NEVER commit this)
+├── .gitignore             # Must include .env
 ├── requirements.txt
 ├── PROJECT.md
 └── README.md
@@ -91,6 +92,7 @@ college-helpdesk-bot/
 7. After writing code, give the exact commands to run it and a short, plain-English explanation of what each part does.
 8. If something might break on Windows vs Mac, mention it.
 9. When fixing an error, first explain what the error means, then fix it.
+10. Use a currently available Gemini Flash model name, and tell me which one you used.
 
 ## 8. Rules for the chatbot's behavior (system prompt requirements)
 
@@ -99,7 +101,6 @@ college-helpdesk-bot/
 - If the answer is not in the data, use the fallback message with contact details.
 - Keep answers short, polite, and clear. Use bullet points for lists.
 - If the user asks something unrelated to the college, politely say it can only help with college queries.
-- Reply in the same language the user writes in (English or Hindi/Hinglish).
 
 ## 9. Setup instructions (for every team member)
 
@@ -132,6 +133,10 @@ google-genai
 python-dotenv
 ```
 
+## 9a. Sharing the API key (Day 1)
+
+One person creates the Gemini API key. Teammates can put the same key in their own local `.env`, shared privately (a direct message, never on GitHub or in a public link). Each person must create their own `.env` file; it is not part of the repo.
+
 ## 10. Team roles
 
 | Member | Role | Main responsibility |
@@ -139,33 +144,34 @@ python-dotenv
 | Member 1 | Chat UI | `app.py` interface, sidebar, styling |
 | Member 2 | AI connection | Gemini API call, `prompts.py` |
 | Member 3 | Data | All files in `data/` (accurate, from official sources) |
-| Member 4 | Testing and docs | `test_questions.md`, README, report, PPT, demo |
+| Member 4 | Testing and docs | `test_questions.md`, README, report, PPT, demo script |
 
-Everyone must be able to explain the whole project, not just their part.
+Everyone must be able to explain the whole project, not just their part. Members 1 and 2 work together on Day 1 to get the first version running.
 
-## 11. Two-week plan
+## 11. Timeline (3-day sprint + presentation week)
 
-| Days | Goal |
-|---|---|
-| 1-2 | Setup: Python, VS Code, GitHub repo, API key, project runs on everyone's laptop |
-| 3-4 | Basic chatbot works (UI + Gemini reply, no college data yet) |
-| 5-7 | Data files ready; bot loads them and answers from them; fallback message works |
-| 8-10 | Run all test questions, fix wrong answers by improving data or prompt; add sidebar and chat history polish |
-| 11-12 | Nice-to-have features (feedback buttons, Hindi), deploy to Streamlit Cloud |
-| 13 | Report, PPT, README, demo script, viva practice |
-| 14 | Buffer day. Final testing. No new features. |
+| When | Goal | Done when |
+|---|---|---|
+| **Day 1 (Mon 7 Dec)** | Setup: Python, VS Code, GitHub repo, API key. Basic chatbot works without college data. Member 3 starts collecting data; Member 4 starts report skeleton and test questions. | Chatbot replies to messages on everyone's laptop |
+| **Day 2 (Tue 8 Dec)** | Load `data/` files into the prompt. Add fallback message and sidebar. Run 20-30 test questions, fix wrong answers by improving data or prompt. | Bot answers FAQs correctly and says "I don't know" when it should |
+| **Day 3 (Wed 9 Dec)** | **Feature freeze.** Only bug fixes. Take screenshots. Finish soft copy (report, README, short PPT draft) and send to guide. | Soft copy sent to guide |
+| **Thu 10 - Fri 11 Dec** | Apply guide's feedback. Optional extras (clear chat, deployment). | Feedback addressed |
+| **Sat 12 - Sun 13 Dec** | Demo script, viva practice, full dry run of the presentation. Final commit. | Everyone can demo and answer questions |
+| **Mon 14 Dec** | **Presentation.** | - |
+
+Rule: if something is broken and not fixed in 30 minutes, simplify it or drop it. Always keep a working version committed.
 
 ## 12. Git workflow
 
 - One shared GitHub repo. Each member works on their own branch (`ui`, `ai`, `data`, `docs`).
 - Run `git pull` before starting work each day.
 - Commit whenever something works: `git commit -m "Add sidebar with sample questions"`.
-- Merge into `main` at least every 2 days. Only merge working code.
+- Merge into `main` at the end of each day. Only merge working code.
 - **Never commit `.env`.**
 
 ## 13. Testing
 
-Maintain `tests/test_questions.md` with 30-50 questions in this format:
+Maintain `tests/test_questions.md` with 20-30 questions in this format:
 
 ```
 Q: What is the B.Tech first-year fee?
@@ -175,7 +181,18 @@ Result: Pass / Fail
 
 Include: normal questions, differently worded versions of the same question, questions with no answer in the data (bot must use the fallback), and off-topic questions.
 
-## 14. Viva preparation checklist
+## 14. Soft copy / report outline
+
+1. Title page, abstract, and problem statement
+2. Objectives and scope
+3. Technologies used (section 4)
+4. System design: the 5-step flow in section 5, with a simple diagram
+5. Implementation: key screenshots and short code explanations
+6. Testing: test question table with Pass/Fail
+7. Limitations and future scope (RAG with embeddings, Hindi, WhatsApp, admin panel)
+8. Conclusion
+
+## 15. Viva preparation checklist
 
 Each member should be able to explain:
 - What is an LLM and what is an API?
@@ -184,13 +201,15 @@ Each member should be able to explain:
 - What is Streamlit and why did we choose it?
 - How do we store the API key safely, and why?
 - What happens if the data is wrong or outdated?
-- What are the limitations, and what would we improve (e.g. RAG with embeddings, admin upload, WhatsApp)?
+- What are the limitations, and what would we improve?
+- Which parts did AI help write, and how did we test and verify the output?
 
-## 15. Definition of done
+## 16. Definition of done
 
 - [ ] App runs locally from a fresh clone using the setup steps.
 - [ ] Answers at least 80% of the test questions correctly.
 - [ ] Uses the fallback message for questions not in the data.
 - [ ] No API keys in the GitHub repo.
-- [ ] README, report, PPT, and demo script are ready.
+- [ ] Soft copy sent to guide by Day 3.
+- [ ] README, PPT, and demo script ready before 14 Dec.
 - [ ] (Bonus) Deployed with a public link.
